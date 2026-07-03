@@ -65,7 +65,6 @@ fi
 [ -f "$HOME/.ghcup/env" ] && . "$HOME/.ghcup/env"
 
 path_prepend "/usr/bin"
-path_prepend "/usr/bin/wezterm-mux-server"
 path_prepend "$HOME/.opencode/bin"
 path_prepend "$HOME/bin"
 path_prepend "$HOME/.local/bin"
@@ -130,8 +129,10 @@ export EDITOR="lazy"
 # Hermes CLI configuration
 export HERMES_REDACT_SECRETS=true
 
-# Bridge WSLg PulseAudio configuration for GUI apps
-export PULSE_SERVER="unix:/mnt/wslg/PulseServer"
+# PulseAudio Server tcp address, resolve to Win32 Host
+if [ -f /etc/resolv.conf ]; then
+  export PULSE_SERVER=tcp:$(grep nameserver /etc/resolv.conf 2>/dev/null | awk '{print $2}')
+fi
 
 # Codespace CLI WSL configuration
 export CODEX_HOME="$HOME/.codex"
@@ -155,6 +156,9 @@ case $- in
     pgrep -u "$USER" ssh-agent >/dev/null || eval "$(ssh-agent -s)" >/dev/null
     ssh-add -l >/dev/null 2>&1 || ssh-add "$HOME/.ssh/id_ed25519" >/dev/null 2>&1
   fi
+
+  # sf autocomplete setup
+  SF_AC_BASH_SETUP_PATH="$HOME/.cache/sf/autocomplete/bash_setup" && test -f "$SF_AC_BASH_SETUP_PATH" && source "$SF_AC_BASH_SETUP_PATH"
   ;;
 esac
 
@@ -164,5 +168,3 @@ export PATH
 # prompt integrations can find their executables on PATH.
 # shellcheck source=/dev/null
 [ -f "$HOME/.bashrc" ] && . "$HOME/.bashrc"
-
-SF_AC_BASH_SETUP_PATH="$HOME/.cache/sf/autocomplete/bash_setup" && test -f "$SF_AC_BASH_SETUP_PATH" && source "$SF_AC_BASH_SETUP_PATH" # sf autocomplete setup

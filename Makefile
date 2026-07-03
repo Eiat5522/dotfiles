@@ -1,4 +1,4 @@
-STOW_PACKAGES := AstroNvim atuin bash bleachbit broot coderabbit earlyoom fastfetch fzf ghostty KickstartNvim lazygit LazyVim LunarVim notekami NvChad Nvim starship tealdeer wezterm yazi
+STOW_PACKAGES := AstroNvim atuin bash bleachbit broot coderabbit earlyoom fastfetch fzf ghostty KickstartNvim lazygit LazyVim LunarVim notekami NvChad Nvim starship tealdeer tmux wezterm yazi
 STOW_TARGET ?= $(HOME)
 
 .PHONY: help install install-wsl install-windows uninstall

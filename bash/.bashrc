@@ -3,6 +3,12 @@
 # see /usr/share/doc/bash/examples/startup-files (in the package bash-doc)
 # for examples
 
+# Codex WSL desktop startup PATH fix
+# ponytail: prepend to preserve existing login-shell PATH
+if [[ ":$PATH:" != *":/home/eiat/.nvm/versions/node/v22.22.2/bin:"* ]]; then
+  export PATH="/home/eiat/.nvm/versions/node/v22.22.2/bin:$PATH"
+fi
+
 # If not running interactively, don't do anything else
 case $- in
 *i*) ;;
@@ -33,7 +39,7 @@ HISTCONTROL=ignoreboth
 shopt -s histappend
 
 # for setting history length see HISTSIZE and HISTFILESIZE in bash(1)
-HISTSIZE=1000
+HISTSIZE=10000
 HISTFILESIZE=2000
 
 # check the window size after each command and, if necessary,
@@ -429,20 +435,59 @@ if [[ -n $__bashrc_codex_bin && $__bashrc_codex_bin != /mnt/c/* ]]; then
 fi
 unset __bashrc_codex_bin
 
+# MOSHI bash completion — lazy-loaded on first <Tab> to avoid subprocess at startup.
+__bashrc_moshi_bin=${MOSHI_CLI_PATH:-}
+if [[ ! -x $__bashrc_moshi_bin ]]; then
+  __bashrc_moshi_bin=$(command -v moshi 2>/dev/null || command -v moshi-hook 2>/dev/null || true)
+fi
+if [[ -n $__bashrc_moshi_bin && $__bashrc_moshi_bin != /mnt/c/* ]]; then
+  _moshi_lazy_completion() {
+    unset -f _moshi_lazy_completion
+    complete -r moshi moshi-hook 2>/dev/null
+    local comp
+    comp="$("${MOSHI_CLI_PATH:-$(command -v moshi 2>/dev/null || command -v moshi-hook 2>/dev/null)}" completion bash 2>/dev/null)" && eval "$comp"
+    complete -o default -F __start_moshi-hook moshi 2>/dev/null
+    return 124 # retry completion
+  }
+  complete -F _moshi_lazy_completion moshi moshi-hook
+fi
+unset __bashrc_moshi_bin
+
+# Hermes completion (conditional)
+# shellcheck source=/dev/null
+if [[ -f "$HOME/.bash_completion/hermes.bash" ]]; then
+  source "$HOME/.bash_completion/hermes.bash"
+fi
+
 # Broot shell integration (conditional)
 # shellcheck source=/dev/null
 [[ -f "$HOME/.config/broot/launcher/bash/br" ]] && source "$HOME/.config/broot/launcher/bash/br"
 
+# LinuxBrew shell integration (conditional)
 if [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
   eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
 fi
 
 # shellcheck source=/dev/null
-. ~/.bash.d/cht.sh
+[[ -r "$HOME/.bash.d/cht.sh" ]] && source "$HOME/.bash.d/cht.sh"
 
-if [[ $- == *i* ]]; then
-  fastfetch
+#if [[ $- == *i* ]]; then
+#  fastfetch
+#fi
+
+# Snip shell integration
+# shellcheck source=/dev/null
+if [ -x /home/eiat/.local/bin/snip ]; then
+  eval "$(/home/eiat/.local/bin/snip init bash)"
 fi
 
 # shellcheck source=/dev/null
-[[ -r "$HOME/.bash_completion/alacritty" ]] && source "$HOME/.bash_completion/alacritty"
+if [ -x /home/eiat/.cargo/bin/navi ]; then
+  eval "$(/home/eiat/.cargo/bin/navi widget bash)"
+fi
+
+# shellcheck source=/dev/null
+[[ -r "$HOME/.bash_completion/navi.bash" ]] && source "$HOME/.bash_completion/navi.bash"
+
+# shellcheck source=/dev/null
+[[ -r "$HOME/.bash_completion/alacritty.bash" ]] && source "$HOME/.bash_completion/alacritty.bash"
