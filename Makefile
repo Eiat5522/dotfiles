@@ -1,14 +1,15 @@
-STOW_PACKAGES := AstroNvim atuin bash bleachbit broot coderabbit earlyoom fastfetch fzf ghostty KickstartNvim lazygit LazyVim LunarVim notekami NvChad Nvim starship tealdeer tmux wezterm yazi
+STOW_PACKAGES := AstroNvim atuin bash bleachbit broot coderabbit earlyoom fastfetch fzf ghostty herdr KickstartNvim lazygit LazyVim LunarVim notekami NvChad Nvim starship tealdeer tmux wezterm yazi
 STOW_TARGET ?= $(HOME)
+WINDOWS_WEZTERM_CONFIG_REPO ?= /mnt/c/Users/Dev/.config/wezterm/config
 
 .PHONY: help install install-wsl install-windows uninstall
 
 help:
 	@printf '%s\n' \
 		'Available targets:' \
-		'  make install          Install Unix/WSL dotfiles and Windows configs when running in WSL' \
+		'  make install          Install Unix/WSL dotfiles; in WSL, report Windows config ownership' \
 		'  make install-wsl      Restow Unix/WSL dotfile packages into $$HOME' \
-		'  make install-windows  Copy Windows-side configs from WSL into the Windows home' \
+		'  make install-windows  Report Windows-side config ownership; WezTerm lives in $(WINDOWS_WEZTERM_CONFIG_REPO)' \
 		'  make uninstall        Remove stowed Unix/WSL dotfile links from $$HOME'
 
 install: install-wsl
@@ -22,7 +23,7 @@ install-wsl:
 	stow --dir "$(CURDIR)" --target "$(STOW_TARGET)" --restow $(STOW_PACKAGES)
 
 install-windows:
-	./install-windows-configs.sh
+	WINDOWS_WEZTERM_CONFIG_REPO="$(WINDOWS_WEZTERM_CONFIG_REPO)" ./install-windows-configs.sh
 
 uninstall:
 	stow --dir "$(CURDIR)" --target "$(STOW_TARGET)" --delete $(STOW_PACKAGES)

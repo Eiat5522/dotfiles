@@ -149,6 +149,17 @@ npx() {
   npx "$@"
 }
 
+which() {
+  if [[ $# -eq 1 && $1 == nvm ]]; then
+    local __bashrc_nvm_file="${NVM_DIR:-$HOME/.nvm}/nvm.sh"
+    [[ -s $__bashrc_nvm_file ]] || return 1
+    printf '%s\n' "$__bashrc_nvm_file"
+    return 0
+  fi
+
+  command which "$@"
+}
+
 __bashrc_find_nvmrc() {
   local dir=$PWD
 

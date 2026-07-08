@@ -1,0 +1,8 @@
+# Runtime state and logs
+.*\.log$
+.*\.sock$
+session-history\.json$
+session\.json$
+
+# Local docs and scratch notes are not part of the config surface
+.*\.md$

@@ -2,6 +2,7 @@
 set -euo pipefail
 
 repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+windows_wezterm_config_repo="${WINDOWS_WEZTERM_CONFIG_REPO:-/mnt/c/Users/Dev/.config/wezterm/config}"
 
 if ! grep -qi microsoft /proc/version 2>/dev/null; then
   printf '%s\n' 'Windows config installation is only available from WSL.' >&2
@@ -55,4 +56,7 @@ copy_config() {
   printf 'Installed %s\n' "$destination"
 }
 
-copy_config "$repo_dir/wezterm/.wezterm.windows.lua" "$windows_home/.wezterm.lua"
+printf 'Windows home detected: %s\n' "$windows_home"
+printf '%s\n' 'No Windows-side WezTerm config is installed from this repo.'
+printf 'Windows-native WezTerm config source of truth: %s\n' "$windows_wezterm_config_repo"
+printf 'WSL-side WezTerm config remains managed here via Stow: %s\n' "$repo_dir/wezterm/.wezterm.lua"

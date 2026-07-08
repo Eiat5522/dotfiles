@@ -18,5 +18,15 @@ use = "uhs-robert/recycle-bin"
 rev = "8bb6286"
 hash = "f8d05a771c1d18c87f5558cbd4ae27fa"
 
+[[plugin.deps]]
+use = "yazi-rs/plugins:smart-paste"
+rev = "8cd50c6"
+hash = "3f8d49413bc8691b4c652eb417a20178"
+
+[[plugin.deps]]
+use = "yazi-rs/plugins:chmod"
+rev = "8cd50c6"
+hash = "5b1c276b75cae91cbbdbe7863f39a540"
+
 [flavor]
 deps = []

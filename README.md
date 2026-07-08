@@ -37,9 +37,15 @@ Windows-only files should use a `.windows.*` or `.win.*` name so root `.stow-loc
 - It detects the Windows profile path through `cmd.exe`.
 - It targets `$WINDOWS_USER` under `/mnt/c/Users` when that variable is set, otherwise the detected Windows profile path.
 - It refuses to copy a symlinked source file.
-- It currently copies `wezterm/.wezterm.windows.lua` to the Windows home as `.wezterm.lua` when that source exists.
+- It currently does not install any WezTerm Windows config from this repo.
 
 Adding another Windows-side config requires both the source file and an explicit copy entry in `install-windows-configs.sh`.
+
+WezTerm is now split across repositories:
+
+- This repo only keeps the WSL-side `~/.wezterm.lua` entrypoint at `wezterm/.wezterm.lua`.
+- The Windows-native WezTerm config now lives in a separate repo under `/mnt/c/Users/Dev/.config/wezterm/config`.
+- `~/.wezterm.lua` remains version-controlled here so WSL-side mux-server behavior can still be managed from the dotfiles repo.
 
 ## File Conventions
 
@@ -47,7 +53,7 @@ Adding another Windows-side config requires both the source file and an explicit
 - Interactive Bash behavior belongs in `bash/.bashrc`.
 - Bash aliases belong in `bash/.bash_aliases`.
 - Machine-local secrets and overrides belong outside the repo in `~/.bash_profile.local`.
-- Linux/WSL WezTerm config is `wezterm/.wezterm.lua`; Windows-native WezTerm config is `wezterm/.wezterm.windows.lua`.
+- Linux/WSL WezTerm config is `wezterm/.wezterm.lua`; the Windows-native WezTerm config is managed in the separate Windows repo under `/mnt/c/Users/Dev/.config/wezterm/config`.
 
 ## Requirements
 

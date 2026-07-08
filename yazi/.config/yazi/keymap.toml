@@ -1,68 +1,101 @@
 [[mgr.prepend_keymap]]
-on   = "!"
-for  = "unix"
-run  = 'shell "$SHELL" --block'
+on = "!"
+for = "unix"
+run = 'shell "$SHELL" --block'
 desc = "Open $SHELL here"
 
 [[input.prepend_keymap]]
-on   = "<Esc>"
-run  = "close"
+on = "<Esc>"
+run = "close"
 desc = "Cancel input"
 
+# ----------------------------------------------------- #
+#    Plugins for smart enter, paste, folder switching   #
+#    Creates Yazi tab if one doesn't already exist      #
+# ----------------------------------------------------- #
+
 [[mgr.prepend_keymap]]
-on   = "l"
-run  = "plugin smart-enter"
+on = "l"
+run = "plugin smart-enter"
 desc = "Enter the child directory, or open the file"
 
 [[mgr.prepend_keymap]]
-on  = "y"
-run = [ 'shell -- echo "$@" | xclip -i -selection clipboard -t text/uri-list', "yank" ]
+on = "p"
+run = "plugin smart-paste"
+desc = "Paste into the hovered directory or CWD"
+
+[[mgr.prepend_keymap]]
+on = "2"
+run = "plugin smart-switch 1"
+desc = "Switch or create tab 2"
+
+[[mgr.prepend_keymap]]
+on = ["t", "t"]
+run = "plugin smart-tab"
+desc = "Create a tab and enter the hovered directory"
+
+[[mgr.prepend_keymap]]
+on = "<C-n>"
+run = "shell -- dragon -x -i -T %h"
+
+[[mgr.prepend_keymap]]
+on = "y"
+run = [
+  'shell -- echo "$@" | xclip -i -selection clipboard -t text/uri-list',
+  "yank",
+]
 desc = "Copy selected files to the system clipboard while yanking"
 
 # keymap.toml
 [[mgr.prepend_keymap]]
-on   = "T"
-run  = "plugin toggle-pane min-preview"
+on = "T"
+run = "plugin toggle-pane min-preview"
 desc = "Show or hide the preview pane"
 
 # keymap.toml
 [[mgr.prepend_keymap]]
-on   = "T"
-run  = "plugin toggle-pane max-preview"
+on = ["c", "m"]
+run = "plugin chmod"
+desc = "Chmod on selected files"
+
+# keymap.toml
+[[mgr.prepend_keymap]]
+on = "T"
+run = "plugin toggle-pane max-preview"
 desc = "Maximize or restore the preview pane"
 
 # keymap.toml
 [[mgr.prepend_keymap]]
-on  = "q"
+on = "q"
 run = "plugin confirm-quit"
 desc = "Confirm on exit if multiple tabs are present"
 
 # keymap.toml
 [[mgr.prepend_keymap]]
-on = ["R","o"] 
+on = ["R", "o"]
 run = "plugin recycle-bin -- open"
 desc = "Open Trash"
 
 # keymap.toml
 [[mgr.prepend_keymap]]
-on = ["R","e"]
+on = ["R", "e"]
 run = "plugin recycle-bin -- empty"
 desc = "Empty Trash"
-    
+
 # keymap.toml
 [[mgr.prepend_keymap]]
-on = ["R","D"]
+on = ["R", "D"]
 run = "plugin recycle-bin -- emptyDays"
 desc = "Empty by days deleted"
 
 # keymap.toml
 [[mgr.prepend_keymap]]
-on = ["R","d"]
+on = ["R", "d"]
 run = "plugin recycle-bin -- delete"
 desc = "Delete from Trash"
 
 # keymap.toml
 [[mgr.prepend_keymap]]
-on = ["R","r"]
+on = ["R", "r"]
 run = "plugin recycle-bin -- restore"
 desc = "Restore from Trash"

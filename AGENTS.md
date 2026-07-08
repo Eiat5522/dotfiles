@@ -20,12 +20,12 @@
 - Root `.stow-local-ignore` excludes `*.windows.*` and `*.win.*`; keep Windows-only files using that naming so Stow does not link them into `$HOME`.
 - Adding a Windows-only config is not enough by itself: wire the copy into `install-windows-configs.sh`.
 - `install-windows-configs.sh` auto-detects `WINDOWS_USER` via `cmd.exe`, targets `/mnt/c/Users/$WINDOWS_USER`, and refuses to copy a symlinked source file.
-- Today that installer only copies `wezterm/.wezterm.windows.lua` to the Windows home as `.wezterm.lua`.
+- Today that installer does not copy any WezTerm Windows config; the Windows-native WezTerm setup lives in a separate repo under `/mnt/c/Users/Dev/.config/wezterm/config`.
 
 ## High-Signal File Conventions
 - Bash split is intentional: login-time PATH/env setup belongs in `bash/.bash_profile`; interactive behavior belongs in `bash/.bashrc`; aliases belong in `bash/.bash_aliases`.
 - Keep machine-local secrets or overrides out of the repo via `~/.bash_profile.local`, which `bash/.bash_profile` sources if present.
-- WezTerm is split by platform: edit `wezterm/.wezterm.lua` for Linux/WSL behavior and `wezterm/.wezterm.windows.lua` for the Windows-native config copy.
+- WezTerm is split by repo: edit `wezterm/.wezterm.lua` here for Linux/WSL behavior, and edit the Windows-native config in the separate repo under `/mnt/c/Users/Dev/.config/wezterm/config`.
 
 ## Verification
 - There is no repo-wide test/lint/typecheck harness at the root.

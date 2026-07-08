@@ -1,0 +1,35 @@
+onboarding = false
+[ui]
+agent_panel_sort = "priority"
+
+show_agent_labels_on_pane_borders = true
+[ui.toast]
+delivery = "system"
+
+[keys]
+prefix = "ctrl+a"
+split_horizontal = ["ctrl+alt+/", "prefix+minus"]
+split_vertical = ["ctrl+alt+.", "prefix+v"]
+focus_pane_left = ["ctrl+alt+left", "prefix+h"]
+focus_pane_right = ["ctrl+alt+right", "prefix+l"]
+focus_pane_up = ["ctrl+alt+up", "prefix+k"]
+focus_pane_down = ["ctrl+alt+down", "prefix+j"]
+
+[[keys.command]]
+key = "prefix+up"
+type = "plugin_action"
+command = "cloudmanic.herdr-plus.projects"
+description = "herdr-plus: projects"
+
+[[keys.command]]
+key = "prefix+down"
+type = "plugin_action"
+command = "cloudmanic.herdr-plus.quick-actions"
+description = "herdr-plus: quick actions"
+
+[experimental]
+pane_history = true
+
+[theme]
+name = "tokyo-night"
+auto_switch = false
