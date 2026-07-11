@@ -36,6 +36,34 @@
     }
   },
   "shell": "/bin/bash",
+  "lsp": {
+    "typescript": {
+      "command": ["typescript-language-server", "--stdio"],
+      "extensions": [
+        ".ts",
+        ".tsx",
+        ".js",
+        ".jsx",
+        ".mjs",
+        ".cjs",
+        ".mts",
+        ".cts"
+      ],
+      "env": {
+        "-log-level": "error"
+      },
+      "disabled": false
+    },
+    "bash": {
+      "command": ["bash-language-server", "start"],
+      "disabled": false,
+      "extensions": [".sh", ".bash", ".zsh", ".ksh"]
+    },
+    "lua-ls": {
+      "command": ["lua-language-server"],
+      "disabled": false
+    }
+  },
   "plugin": [
     "opencode-mobile@latest",
     "opencode-mem",
@@ -44,7 +72,55 @@
     "opencode-worktree",
     "opencode-notify",
     "@tarquinen/opencode-dcp",
-    "opencode-tts"
-  ]
+    "opencode-tts",
+    "@whisperopencode/push"
+  ],
+  "provider": {
+    "omniroute": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "OmniRoute",
+      "options": {
+        "baseURL": "http://localhost:20128/v1",
+        "apiKey": "sk-b1bdafa5bc1beacc-13d26b-cdaf095d"
+      },
+      "models": {
+        "kc/openrouter/free": {
+          "name": "kc/openrouter/free"
+        },
+        "opencode-zen/big-pickle": {
+          "name": "opencode-zen/big-pickle"
+        },
+        "cx/gpt-5.5": {
+          "name": "cx/gpt-5.5"
+        },
+        "cx/gpt-5.5-medium": {
+          "name": "cx/gpt-5.5-medium"
+        },
+        "antigravity/gemini-3.1-pro-high": {
+          "name": "antigravity/gemini-3.1-pro-high"
+        },
+        "cx/gpt-5.3-codex": {
+          "name": "cx/gpt-5.3-codex"
+        },
+        "cx/gpt-5.4-mini": {
+          "name": "cx/gpt-5.4-mini"
+        },
+        "gh/kimi-k2.7-code": {
+          "name": "gh/kimi-k2.7-code"
+        },
+        "gh/gpt-5.4-mini": {
+          "name": "gh/gpt-5.4-mini"
+        },
+        "opencode-zen/nemotron-3-super-free": {
+          "name": "opencode-zen/nemotron-3-super-free"
+        },
+        "opencode-zen/minimax-m2.5-free": {
+          "name": "opencode-zen/minimax-m2.5-free"
+        },
+        "opencode-zen/deepseek-v4-flash-free": {
+          "name": "opencode-zen/deepseek-v4-flash-free"
+        }
+      }
+    }
+  }
 }
-

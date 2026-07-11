@@ -47,6 +47,23 @@ path_normalize() {
   PATH="$cleaned"
 }
 
+# Pin the nvm default Node to the front of PATH *before* $HOME/bin (which is a
+# symlink to /usr/bin and ships Node 18) is prepended. This keeps `node`/`npm`/
+# `npx` and any shebang-based launcher (e.g. `omniroute` -> `#!/usr/bin/env node`)
+# on the default Node (>=22) for both login and non-interactive shells.
+# Cheap one-directory prepend; tracks `nvm alias default` automatically.
+__nvm_default_ver="$(cat "$HOME/.nvm/alias/default" 2>/dev/null)"
+if [ -n "$__nvm_default_ver" ]; then
+  case "$__nvm_default_ver" in
+    v*) ;;
+    *)  __nvm_default_ver="v$__nvm_default_ver" ;;
+  esac
+  if [ -d "$HOME/.nvm/versions/node/$__nvm_default_ver/bin" ]; then
+    PATH="$HOME/.nvm/versions/node/$__nvm_default_ver/bin:$PATH"
+  fi
+  unset __nvm_default_ver
+fi
+
 unset JAVA_HOME
 if [ -x /usr/lib/jvm/java-17-openjdk-amd64/bin/javac ]; then
   export JAVA_HOME="/usr/lib/jvm/java-17-openjdk-amd64"
@@ -129,9 +146,18 @@ export EDITOR="lazy"
 # Hermes CLI configuration
 export HERMES_REDACT_SECRETS=true
 
-# PulseAudio Server tcp address, resolve to Win32 Host
-if [ -f /etc/resolv.conf ]; then
-  export PULSE_SERVER=tcp:$(grep nameserver /etc/resolv.conf 2>/dev/null | awk '{print $2}')
+# PulseAudio for WSL.
+# Prefer WSLg's Unix socket when available. Falling back to /etc/resolv.conf can
+# point at non-audio DNS entries such as Tailscale's 100.100.100.100, so only use
+# it on older WSL setups that do not expose the WSLg PulseAudio socket.
+if [ -S /mnt/wslg/PulseServer ]; then
+  export PULSE_SERVER=unix:/mnt/wslg/PulseServer
+elif [ -S /mnt/wslg/runtime-dir/pulse/native ]; then
+  export PULSE_SERVER=unix:/mnt/wslg/runtime-dir/pulse/native
+elif [ -f /etc/resolv.conf ]; then
+  __pulse_host=$(awk '/^nameserver / { print $2; exit }' /etc/resolv.conf 2>/dev/null)
+  [ -n "$__pulse_host" ] && export PULSE_SERVER="tcp:$__pulse_host"
+  unset __pulse_host
 fi
 
 # Codespace CLI WSL configuration

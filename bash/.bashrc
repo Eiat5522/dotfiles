@@ -470,6 +470,12 @@ if [[ -f "$HOME/.bash_completion/hermes.bash" ]]; then
   source "$HOME/.bash_completion/hermes.bash"
 fi
 
+# Pi coding agent completion (version-controlled, stowed to ~/.bash_completion.d)
+# shellcheck source=/dev/null
+if [[ -f "$HOME/.bash_completion.d/pi.bash" ]]; then
+  source "$HOME/.bash_completion.d/pi.bash"
+fi
+
 # Broot shell integration (conditional)
 # shellcheck source=/dev/null
 [[ -f "$HOME/.config/broot/launcher/bash/br" ]] && source "$HOME/.config/broot/launcher/bash/br"
@@ -501,4 +507,22 @@ fi
 [[ -r "$HOME/.bash_completion/navi.bash" ]] && source "$HOME/.bash_completion/navi.bash"
 
 # shellcheck source=/dev/null
-[[ -r "$HOME/.bash_completion/alacritty.bash" ]] && source "$HOME/.bash_completion/alacritty.bash"
+[[ -r "$HOME/.bash_completion.d/opencode.bash" ]] && source "$HOME/.bash_completion.d/opencode.bash"
+
+# OMP bash completion — lazy-loaded on first <Tab> (omp is a Node CLI that
+# generates its own script via `omp completions bash`, like codex/moshi).
+__bashrc_omp_bin=${OMP_CLI_PATH:-}
+if [[ ! -x $__bashrc_omp_bin ]]; then
+  __bashrc_omp_bin=$(command -v omp 2>/dev/null || true)
+fi
+if [[ -n $__bashrc_omp_bin && $__bashrc_omp_bin != /mnt/c/* ]]; then
+  _omp_lazy_completion() {
+    unset -f _omp_lazy_completion
+    complete -r omp 2>/dev/null
+    local comp
+    comp="$(${OMP_CLI_PATH:-$(command -v omp)} completions bash 2>/dev/null)" && eval "$comp"
+    return 124 # retry completion
+  }
+  complete -F _omp_lazy_completion omp
+fi
+unset __bashrc_omp_bin
