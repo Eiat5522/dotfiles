@@ -1,6 +1,0 @@
-# Windows-side configurations
-.*\.windows\..*
-.*\.win\..*
-
-# Other non-stowable files
-\.gitignore

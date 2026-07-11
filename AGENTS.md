@@ -14,13 +14,18 @@
 - Linux/WSL restow only: `make install-wsl`
 - Single-package restow: `stow --dir "$PWD" --target "$HOME" --restow <package>`
 - Remove stowed links: `make uninstall`
-- WSL-only Windows copy: `make install-windows`
+- WSL-only Windows ownership report: `make install-windows`
 
 ## Windows Configs
 - Root `.stow-local-ignore` excludes `*.windows.*` and `*.win.*`; keep Windows-only files using that naming so Stow does not link them into `$HOME`.
-- Adding a Windows-only config is not enough by itself: wire the copy into `install-windows-configs.sh`.
-- `install-windows-configs.sh` auto-detects `WINDOWS_USER` via `cmd.exe`, targets `/mnt/c/Users/$WINDOWS_USER`, and refuses to copy a symlinked source file.
-- Today that installer does not copy any WezTerm Windows config; the Windows-native WezTerm setup lives in a separate repo under `/mnt/c/Users/Dev/.config/wezterm/config`.
+- Adding a Windows-only config is not enough by itself: add explicit install logic to `install-windows-configs.sh`.
+- `install-windows-configs.sh` reports the current ownership split; it does not copy Windows-side config files today.
+- The Windows-native WezTerm setup lives in a separate repo under `/mnt/c/Users/Dev/.config/wezterm/config`.
+
+## WezTerm Split
+- This repo keeps only the WSL-side server/daemon config: `wezterm/.wezterm.lua` → `~/.wezterm.lua` (stowed).
+- The Windows-native client config (main `wezterm.lua` + backup `~/.wezterm.lua`) lives in the separate Windows repo and is intended for chezmoi-managed environments.
+- The `wezterm` stow package contains only `.wezterm.lua`; the home symlink must stay **relative** (stow recreates it relative on restow). The earlier absolute symlink tripped a GNU Stow 2.3.1 "Absolute/relative mismatch" bug that aborted `make install-wsl` for every package after `wezterm`.
 
 ## High-Signal File Conventions
 - Bash split is intentional: login-time PATH/env setup belongs in `bash/.bash_profile`; interactive behavior belongs in `bash/.bashrc`; aliases belong in `bash/.bash_aliases`.
@@ -29,5 +34,5 @@
 
 ## Verification
 - There is no repo-wide test/lint/typecheck harness at the root.
-- Verify the narrowest surface you changed: `make install-wsl` for stowed Unix files, `make install-windows` for Windows-copy logic.
+- Verify the narrowest surface you changed: `make install-wsl` for stowed Unix files, `make install-windows` for Windows ownership messaging.
 - For shell changes, also run syntax checks on the touched script or config (`bash -n` for Bash files, `sh -n` for POSIX sh files).

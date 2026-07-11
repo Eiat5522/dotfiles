@@ -7,14 +7,14 @@ WINDOWS_WEZTERM_CONFIG_REPO ?= /mnt/c/Users/Dev/.config/wezterm/config
 help:
 	@printf '%s\n' \
 		'Available targets:' \
-		'  make install          Install Unix/WSL dotfiles; in WSL, report Windows config ownership' \
+		'  make install          Install Unix/WSL dotfiles; in WSL, report Windows-native config ownership' \
 		'  make install-wsl      Restow Unix/WSL dotfile packages into $$HOME' \
-		'  make install-windows  Report Windows-side config ownership; WezTerm lives in $(WINDOWS_WEZTERM_CONFIG_REPO)' \
+		'  make install-windows  Report Windows-native config ownership; WezTerm lives in $(WINDOWS_WEZTERM_CONFIG_REPO)' \
 		'  make uninstall        Remove stowed Unix/WSL dotfile links from $$HOME'
 
 install: install-wsl
 	@if grep -qi microsoft /proc/version 2>/dev/null; then \
-		$(MAKE) install-windows; \
+		$(MAKE) --no-print-directory install-windows; \
 	else \
 		printf '%s\n' 'Not running under WSL; skipping Windows-side configs.'; \
 	fi
@@ -23,7 +23,7 @@ install-wsl:
 	stow --dir "$(CURDIR)" --target "$(STOW_TARGET)" --restow $(STOW_PACKAGES)
 
 install-windows:
-	WINDOWS_WEZTERM_CONFIG_REPO="$(WINDOWS_WEZTERM_CONFIG_REPO)" ./install-windows-configs.sh
+	@WINDOWS_WEZTERM_CONFIG_REPO="$(WINDOWS_WEZTERM_CONFIG_REPO)" ./install-windows-configs.sh
 
 uninstall:
 	stow --dir "$(CURDIR)" --target "$(STOW_TARGET)" --delete $(STOW_PACKAGES)

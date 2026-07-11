@@ -15,9 +15,9 @@ cd ~/.dotfiles
 ## Install Commands
 
 ```bash
-make install          # Restow Unix/WSL packages; also run Windows copy step in WSL
+make install          # Restow Unix/WSL packages; in WSL, report Windows-native config ownership
 make install-wsl      # Restow Unix/WSL packages only
-make install-windows  # Copy Windows-side configs from WSL into the Windows home
+make install-windows  # Report Windows-native config ownership from WSL
 make uninstall        # Remove stowed Unix/WSL links
 ```
 
@@ -34,18 +34,17 @@ Windows-only files should use a `.windows.*` or `.win.*` name so root `.stow-loc
 `install-windows-configs.sh` is intentionally narrow:
 
 - It runs only from WSL.
-- It detects the Windows profile path through `cmd.exe`.
-- It targets `$WINDOWS_USER` under `/mnt/c/Users` when that variable is set, otherwise the detected Windows profile path.
-- It refuses to copy a symlinked source file.
-- It currently does not install any WezTerm Windows config from this repo.
+- It does not copy Windows-side config files.
+- It reports that the Windows-native WezTerm config is owned by `/mnt/c/Users/Dev/.config/wezterm/config`.
+- It reports that the WSL-side WezTerm daemon config (`~/.wezterm.lua`) remains managed here via Stow.
 
-Adding another Windows-side config requires both the source file and an explicit copy entry in `install-windows-configs.sh`.
+Adding another Windows-side config requires both the source file and new explicit install logic in `install-windows-configs.sh`.
 
 WezTerm is now split across repositories:
 
-- This repo only keeps the WSL-side `~/.wezterm.lua` entrypoint at `wezterm/.wezterm.lua`.
-- The Windows-native WezTerm config now lives in a separate repo under `/mnt/c/Users/Dev/.config/wezterm/config`.
-- `~/.wezterm.lua` remains version-controlled here so WSL-side mux-server behavior can still be managed from the dotfiles repo.
+- This repo keeps only the WSL-side server/daemon config at `wezterm/.wezterm.lua`, stowed to `~/.wezterm.lua`.
+- The Windows-native WezTerm client config (main `wezterm.lua` + backup `~/.wezterm.lua`) lives in a separate repo under `/mnt/c/Users/Dev/.config/wezterm/config`, intended to be managed with chezmoi templates.
+- `~/.wezterm.lua` stays version-controlled here so WSL-side mux-server behavior can be managed from the dotfiles repo, independent of the Windows client repo.
 
 ## File Conventions
 
@@ -53,7 +52,7 @@ WezTerm is now split across repositories:
 - Interactive Bash behavior belongs in `bash/.bashrc`.
 - Bash aliases belong in `bash/.bash_aliases`.
 - Machine-local secrets and overrides belong outside the repo in `~/.bash_profile.local`.
-- Linux/WSL WezTerm config is `wezterm/.wezterm.lua`; the Windows-native WezTerm config is managed in the separate Windows repo under `/mnt/c/Users/Dev/.config/wezterm/config`.
+- WSL-side WezTerm daemon config is `wezterm/.wezterm.lua` (stowed to `~/.wezterm.lua`); the Windows-native client config is managed in the separate Windows repo under `/mnt/c/Users/Dev/.config/wezterm/config`.
 
 ## Requirements
 
