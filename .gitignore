@@ -1,5 +1,6 @@
 /.codex-pet-runs/
 /_memo.wz/
 /.bash_profile.local/
+wsl-ubuntu.tail930440.ts.*
 */.env/*
 !.env.example
